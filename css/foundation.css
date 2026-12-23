@@ -1,0 +1,282 @@
+/* ==========================================================================
+   RAIZEN websites — foundation.css
+   Styles specific to the RAIZEN Foundation website. Classes are prefixed f-.
+   Shared pieces (page hero, breadcrumbs, directory, forms, status tags)
+   come from components.css.
+   ========================================================================== */
+body[data-site="foundation"] {
+  --site-accent: var(--c-gold);
+  --site-surface: var(--c-primary);
+}
+
+/* ---- 1. Hero ------------------------------------------------------------ */
+.f-hero { padding-bottom: 0; }
+.f-hero-grid { display: grid; gap: var(--sp-6); align-items: center; }
+.f-hero h1 { max-width: 17ch; font-size: clamp(2.3rem, 1.4rem + 3.4vw, 4.25rem); line-height: 1.04; }
+.f-hero-crest { display: none; width: 100%; max-width: 20rem; height: auto; justify-self: end; }
+/* The plan image straddles the dark hero and the light section below it */
+.f-hero-figure {
+  margin-top: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+  padding-inline: 0;
+  aspect-ratio: 3 / 2;
+  background: none;
+}
+.f-hero-figure::before {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  width: 100vw; height: 38%;
+  transform: translateX(-50%);
+  background: var(--c-offwhite);
+}
+.f-hero-figure img, .f-hero-figure figcaption { position: relative; }
+.f-hero-figure figcaption { position: absolute; }
+
+/* ---- 2. Introduction ---------------------------------------------------- */
+.f-intro { display: grid; gap: var(--sp-6); }
+.f-statement {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.15rem);
+  line-height: 1.25;
+  color: var(--c-primary);
+  max-width: 30ch;
+}
+.f-pending-line {
+  padding-top: var(--sp-5);
+  border-top: 1px dashed var(--c-line);
+  font-size: var(--fs-small);
+  color: var(--c-text-muted);
+  max-width: none;
+}
+.f-pending-line .status { margin-right: var(--sp-2); }
+.surface-green .f-pending-line { border-color: var(--c-line-dark); color: var(--c-on-dark-muted); margin-top: var(--sp-7); }
+
+/* ---- 3. Vision and mission ---------------------------------------------- */
+.f-vision { display: grid; gap: var(--sp-8); }
+.f-vision h2 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; letter-spacing: 0; color: var(--c-gold); }
+.f-vision-text {
+  margin-top: var(--sp-5);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 1.3rem + 2.2vw, 3.1rem);
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  max-width: 19ch;
+}
+.f-mission { margin-top: var(--sp-5); }
+.f-mission li {
+  padding: var(--sp-4) 0;
+  border-top: 1px solid var(--c-line-dark);
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  max-width: 44ch;
+}
+.f-mission li:first-child { border-top: 0; padding-top: 0; }
+
+/* ---- 4. Objectives ledger ----------------------------------------------- */
+.f-ledger { margin: 0; border-top: 1px solid var(--c-primary); }
+.f-ledger > div { display: grid; gap: var(--sp-2); padding: var(--sp-5) 0; border-bottom: 1px solid var(--c-line); }
+.f-ledger dt { font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.2; color: var(--c-primary); }
+.f-ledger dd { color: var(--c-text-muted); max-width: 58ch; }
+
+/* ---- 5. Care pathway ---------------------------------------------------- */
+.f-pathway { display: grid; counter-reset: step; }
+.f-pathway li {
+  position: relative;
+  padding: 0 0 var(--sp-6) var(--sp-6);
+  border-left: 2px solid var(--c-primary);
+}
+.f-pathway li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.f-pathway li::before {
+  content: "";
+  position: absolute;
+  left: -0.45rem; top: 0.25rem;
+  width: 0.75rem; height: 0.75rem;
+  border-radius: 50%;
+  background: var(--c-gold);
+  border: 2px solid var(--c-primary);
+}
+.f-step { font-size: var(--fs-fine); font-weight: 600; color: var(--c-gold-ink); }
+.f-pathway h3 { margin-top: var(--sp-1); font-size: 1.3rem; }
+.f-pathway p { margin-top: var(--sp-2); font-size: var(--fs-small); color: var(--c-text-muted); max-width: 40ch; }
+
+/* ---- 6. Hospital split -------------------------------------------------- */
+.f-split { display: grid; }
+.f-split-figure { aspect-ratio: 3 / 2; }
+.f-split-text { padding: clamp(3rem, 2rem + 5vw, 6rem) var(--gutter); }
+.f-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--sp-5); margin: var(--sp-6) 0; padding-top: var(--sp-5); border-top: 1px solid var(--c-line-dark); }
+.f-facts dt { font-size: var(--fs-fine); color: var(--c-on-dark-muted); }
+.f-facts dd { margin-top: var(--sp-1); font-family: var(--font-display); font-size: 1.4rem; line-height: 1.2; }
+
+/* ---- 7 and 8. Two-column sections --------------------------------------- */
+.f-two { display: grid; gap: var(--sp-7); }
+.f-two .lead { max-width: 40ch; }
+.f-approvals { padding-top: var(--sp-5); border-top: 2px solid var(--c-primary); }
+.f-approvals h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.f-approvals ul { margin: var(--sp-4) 0; padding: 0; list-style: none; }
+.f-approvals li {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3);
+  padding: var(--sp-4) 0;
+  border-bottom: 1px solid var(--c-line);
+}
+.f-aims li {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-5);
+  padding: var(--sp-4) 0;
+  border-top: 1px solid var(--c-line-dark);
+}
+.f-aims li:last-child { border-bottom: 1px solid var(--c-line-dark); }
+.f-aims h3 { font-family: var(--font-body); font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; }
+.f-aims p { margin-top: var(--sp-1); font-size: var(--fs-small); color: var(--c-on-dark-muted); }
+.f-aims .status { flex-shrink: 0; margin-top: 0.15rem; }
+.surface-navy .muted { color: var(--c-on-dark-muted); }
+
+/* ---- 9. Community ------------------------------------------------------- */
+.f-community { display: grid; gap: var(--sp-7); }
+.f-outreach { display: grid; gap: var(--sp-6); }
+.f-outreach li { padding-left: var(--sp-5); border-left: 2px solid var(--c-gold-ink); }
+.f-outreach h3 { font-size: 1.35rem; color: var(--c-primary); }
+.f-outreach p { margin-top: var(--sp-2); color: var(--c-text-muted); font-size: var(--fs-small); }
+
+/* ---- 10. Governance ----------------------------------------------------- */
+.f-gov { display: grid; gap: var(--sp-8); }
+.f-gov h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-5); }
+.f-principles { margin: 0; border-top: 1px solid var(--c-primary); }
+.f-principles > div { display: grid; gap: var(--sp-1); padding: var(--sp-4) 0; border-bottom: 1px solid var(--c-line); }
+.f-principles dt { font-weight: 600; color: var(--c-primary); }
+.f-principles dd { color: var(--c-text-muted); }
+
+/* ---- Information labels legend (under the introduction) ------------------ */
+.f-labels { margin-top: var(--sp-8); padding-top: var(--sp-5); border-top: 1px solid var(--c-line); }
+.f-labels h3 { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600; letter-spacing: 0; color: var(--c-text-muted); }
+.f-labels dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--sp-5); margin: var(--sp-4) 0 0; }
+.f-labels dd { margin-top: var(--sp-2); font-size: var(--fs-fine); color: var(--c-text-muted); max-width: 26ch; }
+
+/* ---- 12. Contact -------------------------------------------------------- */
+.f-contact { display: grid; gap: var(--sp-7); }
+.f-contact-list { margin: 0; border-bottom: 1px solid var(--c-line-dark); }
+.f-contact-list > div { display: grid; gap: var(--sp-2); padding: var(--sp-5) 0; border-top: 1px solid var(--c-line-dark); }
+.f-contact-list dd { max-width: 46ch; }
+.f-contact-list dt { font-size: var(--fs-small); color: var(--c-on-dark-muted); }
+
+/* ==========================================================================
+   Secondary pages (Stage 7A): about, leadership-governance, healthcare-project,
+   infrastructure-master-plan, investors-partnerships, contact.
+   They reuse the homepage patterns above and add the pieces below.
+   ========================================================================== */
+.f-sub-hero h1 { max-width: 18ch; font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.4rem); line-height: 1.04; }
+.f-sub-hero .lead { max-width: 56ch; }
+.f-legend { margin-top: var(--sp-8); border-top-color: rgba(21, 29, 37, 0.25); }
+
+/* Rows: a heading and text on the left, a status label on the right */
+.f-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--c-primary); }
+.f-rows > li { display: grid; gap: var(--sp-3); padding: var(--sp-5) 0; border-bottom: 1px solid var(--c-line); }
+.f-rows h3 { color: var(--c-primary); }
+.f-rows p { margin-top: var(--sp-2); color: var(--c-text-muted); max-width: 60ch; }
+.f-rows .link-go { margin-top: var(--sp-4); font-size: var(--fs-small); color: var(--c-primary); }
+.f-rows .status { justify-self: start; }
+
+/* Three columns on a dark surface */
+.f-cols { display: grid; gap: var(--sp-6); margin: 0; padding: 0; list-style: none; }
+.f-cols li { display: flex; flex-direction: column; align-items: flex-start; padding-top: var(--sp-5); border-top: 1px solid var(--c-line-dark); }
+.f-cols h3 { margin-top: var(--sp-4); }
+.f-cols p { margin: var(--sp-3) 0 var(--sp-5); font-size: var(--fs-small); color: var(--c-on-dark-muted); }
+.f-cols .link-go { margin-top: auto; font-size: var(--fs-small); }
+
+/* Facts on a light surface */
+.f-facts-light { border-top-color: var(--c-line); }
+.f-facts-light dt { color: var(--c-text-muted); }
+.f-facts-light dd { color: var(--c-primary); }
+
+/* Phase sequence */
+.f-phases { display: grid; gap: var(--sp-6); margin: 0; padding: 0; list-style: none; }
+.f-phases li { padding-top: var(--sp-5); border-top: 2px solid var(--c-primary); }
+.f-phases h3 { margin-top: var(--sp-2); }
+.f-phases p { margin-block: var(--sp-3) var(--sp-4); color: var(--c-text-muted); }
+.f-after { margin-top: var(--sp-7); }
+
+/* Master plan page */
+.f-plan { padding-top: 0; }
+.f-plan-figure { aspect-ratio: 3 / 2; margin-inline: calc(-1 * var(--gutter)); }
+.f-plan-intro { margin-top: var(--sp-8); }
+.f-design { display: grid; gap: var(--sp-6); margin: 0; }
+.f-design > div { padding-top: var(--sp-4); border-top: 1px solid var(--c-line-dark); }
+.f-design dt { font-family: var(--font-display); font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem); line-height: 1.15; }
+.f-design dd { margin-top: var(--sp-2); color: var(--c-on-dark-muted); max-width: 36ch; }
+.f-address { font-family: var(--font-display); font-style: normal; font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.15rem); line-height: 1.25; color: var(--c-primary); }
+.f-list-title { font-family: var(--font-body); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.f-distances { margin: var(--sp-4) 0; border-top: 1px solid var(--c-primary); }
+.f-distances > div { display: flex; justify-content: space-between; gap: var(--sp-5); padding: var(--sp-4) 0; border-bottom: 1px solid rgba(21, 29, 37, 0.2); }
+.f-distances dd { color: var(--c-text-muted); white-space: nowrap; }
+
+/* Investors page */
+.f-notice { padding: var(--sp-5) var(--sp-5) var(--sp-5) var(--sp-6); border-left: 3px solid var(--c-gold); background: var(--c-white); }
+.f-notice p { max-width: 64ch; }
+.f-principles-dark { border-top-color: var(--c-line-dark); }
+.f-principles-dark > div { border-bottom-color: var(--c-line-dark); }
+.f-principles-dark dt { color: var(--c-on-dark); }
+.f-principles-dark dd { color: var(--c-on-dark-muted); }
+.f-plain { margin: var(--sp-4) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--c-primary); }
+.f-plain li { padding: var(--sp-4) 0; border-bottom: 1px solid var(--c-line); font-family: var(--font-display); font-size: 1.35rem; line-height: 1.2; color: var(--c-primary); }
+.f-opps { display: grid; gap: var(--sp-5); }
+
+/* "More about the Foundation": links to the other secondary pages */
+.f-more-list { margin: var(--sp-6) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--c-primary); }
+.f-more-row {
+  display: grid; gap: var(--sp-1);
+  padding: var(--sp-4) 0;
+  border-bottom: 1px solid var(--c-line);
+  color: inherit; text-decoration: none;
+  transition: background-color var(--dur) var(--ease);
+}
+.f-more-name { font-family: var(--font-display); font-size: 1.4rem; line-height: 1.2; color: var(--c-primary); }
+.f-more-desc { font-size: var(--fs-small); color: var(--c-text-muted); }
+.f-more-row:hover, .f-more-row:focus-visible { background: var(--c-white); }
+.f-more-row:hover .f-more-name { text-decoration: underline; text-decoration-color: var(--c-gold); text-underline-offset: 0.2em; }
+
+/* ---- Breakpoints -------------------------------------------------------- */
+@media (min-width: 40rem) {
+  .f-hero-figure { aspect-ratio: 1124 / 430; }
+  .f-rows > li { grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-6); align-items: start; }
+  .f-rows .status { justify-self: end; margin-top: 0.3rem; }
+  .f-phases { grid-template-columns: repeat(3, 1fr); }
+  .f-plan-figure { aspect-ratio: 1124 / 430; margin-inline: 0; }
+  .f-design { grid-template-columns: 1fr 1fr; gap: var(--sp-7) var(--sp-6); }
+  .f-more-row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-6); align-items: baseline; padding-inline: var(--sp-4); margin-inline: calc(-1 * var(--sp-4)); }
+  .f-ledger > div { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--sp-6); align-items: baseline; }
+  .f-outreach { grid-template-columns: 1fr 1fr; gap: var(--sp-7) var(--sp-6); }
+  /* Pathway turns horizontal: three steps per row */
+  .f-pathway { grid-template-columns: repeat(3, 1fr); row-gap: var(--sp-7); }
+  .f-pathway li, .f-pathway li:last-child {
+    padding: var(--sp-5) var(--sp-5) 0 0;
+    border-left: 0;
+    border-top: 2px solid var(--c-primary);
+  }
+  .f-pathway li::before { left: 0; top: -0.45rem; }
+}
+
+@media (min-width: 62rem) {
+  .f-hero-grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--sp-8); }
+  .f-hero-crest { display: block; }
+  .f-intro { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sp-8); }
+  .f-vision { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .f-pathway { grid-template-columns: repeat(6, 1fr); }
+  .f-pathway h3 { font-size: 1.15rem; }
+  .f-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .f-split-figure { aspect-ratio: auto; min-height: 36rem; }
+  .f-split-figure img { position: absolute; inset: 0; object-position: 60% 50%; }
+  .f-split-text {
+    align-self: center;
+    padding-left: var(--sp-8);
+    padding-right: max(var(--gutter), calc((100vw - var(--container)) / 2));
+  }
+  .f-two { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--sp-9); align-items: start; }
+  .f-community { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-9); }
+  .f-gov { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-9); align-items: start; }
+  .f-principles > div { grid-template-columns: 9rem 1fr; gap: var(--sp-5); }
+  .f-contact-list > div { grid-template-columns: 12rem 1fr; gap: var(--sp-5); }
+  .f-contact { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-9); align-items: start; }
+  .f-cols { grid-template-columns: repeat(3, 1fr); gap: var(--sp-8); }
+  .f-rows-2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--sp-8); }
+  .f-phases { gap: var(--sp-8); }
+  .f-design { grid-template-columns: repeat(4, 1fr); }
+  .f-opps { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-8); align-items: baseline; }
+}

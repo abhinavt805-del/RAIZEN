@@ -1,0 +1,7 @@
+# RAIZEN websites. Search engine indexing is enabled (decided 23 Dec 2026).
+# DEPLOYMENT PLACEHOLDER: the sitemap address below is not real.
+# Replace it with: node tools/set-domain.mjs https://your-domain
+User-agent: *
+Allow: /
+
+Sitemap: https://deployment-domain-placeholder.example/sitemap.xml

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DEPLOYMENT PLACEHOLDER: the domain below is not real. Replace it with: node tools/set-domain.mjs https://your-domain -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://deployment-domain-placeholder.example/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/foundation/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/foundation/about/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/foundation/contact/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/foundation/healthcare-project/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/foundation/infrastructure-master-plan/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/foundation/investors-partnerships/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/foundation/leadership-governance/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/hospital/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/hospital/about/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/hospital/centres-of-excellence/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/hospital/infrastructure/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/hospital/location-contact/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/hospital/oncology/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/hospital/patient-information/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/hospital/specialities/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/institute/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/institute/about/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/institute/academic-programmes/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/institute/admissions/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/institute/faculty-governance/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/institute/learning-infrastructure/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/institute/student-development/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/research/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/research/about/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/research/clinical-research-trials/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/research/ethics-governance/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/research/infrastructure/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/research/publications-collaborations/</loc></url>
+  <url><loc>https://deployment-domain-placeholder.example/research/vision-priorities/</loc></url>
+</urlset>

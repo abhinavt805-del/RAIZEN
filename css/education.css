@@ -1,0 +1,9 @@
+/* ==========================================================================
+   RAIZEN websites — education.css
+   Styles specific to the education website. Stage 1 sets only the site tokens;
+   page layouts are added when this website is built (see docs/project-plan.md).
+   ========================================================================== */
+body[data-site="education"] {
+  --site-accent: var(--c-gold);
+  --site-surface: var(--c-navy);
+}

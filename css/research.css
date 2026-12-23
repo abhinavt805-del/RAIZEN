@@ -1,0 +1,203 @@
+/* ==========================================================================
+   RAIZEN websites — research.css
+   Styles specific to the RAIZEN Research website. Classes are prefixed r-.
+   Shared pieces (header, page hero, breadcrumbs, status tags, icons, legend,
+   FAQ, footer) come from components.css.
+   Sage, the crest's ribbon colour, is used here as the supporting tone.
+   ========================================================================== */
+body[data-site="research"] {
+  --site-accent: var(--c-gold);
+  --site-surface: var(--c-primary);
+}
+
+/* ---- A. Hero ------------------------------------------------------------ */
+.r-hero { padding-bottom: 0; }
+.r-hero-grid { display: grid; gap: var(--sp-7); }
+.r-hero-name {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+  color: var(--c-on-dark-muted);
+  font-weight: 500;
+}
+.r-hero h1 { max-width: 16ch; font-size: clamp(2.3rem, 1.4rem + 3.3vw, 4.1rem); line-height: 1.05; }
+.r-hero-note {
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-line-dark);
+  font-size: var(--fs-small);
+  color: var(--c-on-dark-muted);
+  max-width: 52ch;
+}
+/* A small plate, shown close to its native size because the source is small */
+.r-hero-figure { max-width: 22rem; aspect-ratio: 4 / 3; }
+
+/* Contents bar: the five priorities, like the contents line of a journal */
+.r-index {
+  margin-top: clamp(3rem, 2rem + 4vw, 5rem);
+  padding-block: var(--sp-5);
+  border-top: 1px solid var(--c-line-dark);
+}
+.r-index p { margin-bottom: var(--sp-3); font-size: var(--fs-small); color: var(--c-sage); font-weight: 500; }
+.r-index ol { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.r-index a {
+  display: block;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--c-line-dark);
+  color: var(--c-on-dark);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: color var(--dur) var(--ease);
+}
+.r-index a:hover { color: var(--c-gold); }
+
+/* ---- B. Vision ---------------------------------------------------------- */
+.r-vision { display: grid; gap: var(--sp-6); }
+.r-statement {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.15rem);
+  line-height: 1.25;
+  color: var(--c-primary);
+  max-width: 32ch;
+}
+.r-ledger { margin: var(--sp-8) 0 0; border-top: 1px solid var(--c-primary); }
+.r-ledger > div { display: grid; gap: var(--sp-2); padding: var(--sp-5) 0; border-bottom: 1px solid var(--c-line); }
+.r-ledger dt { font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.2; color: var(--c-primary); }
+.r-ledger dd { color: var(--c-text-muted); max-width: 58ch; }
+.r-legend { margin-top: var(--sp-8); border-top: 0; padding-top: 0; }
+
+/* ---- C. Priorities ------------------------------------------------------ */
+.r-prios { border-top: 1px solid var(--c-primary); }
+.r-prio { display: grid; gap: var(--sp-4); padding: var(--sp-6) 0; border-bottom: 1px solid var(--c-line); scroll-margin-top: calc(var(--header-h) + 1rem); }
+.r-prio-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-3); }
+.r-prio-head h3 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem); line-height: 1.1; color: var(--c-primary); max-width: 16ch; }
+.r-prio-body > p { color: var(--c-text-muted); max-width: 52ch; }
+.r-prio-body ul { display: grid; gap: 0; margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
+.r-prio-body li { position: relative; padding: 0.6rem 0 0.6rem 1.5rem; border-top: 1px solid var(--c-line); font-weight: 500; color: var(--c-primary); }
+.r-prio-body li::before { content: ""; position: absolute; left: 0.1rem; top: 1.25rem; width: 0.7rem; height: 2px; background: var(--c-gold-ink); }
+
+/* ---- D. Clinical research ----------------------------------------------- */
+.r-clinical { display: grid; gap: var(--sp-7); }
+.r-clinical .lead { color: var(--c-on-dark-muted); max-width: 44ch; }
+.r-quote { margin: var(--sp-6) 0 0; padding: var(--sp-5) 0 var(--sp-5) var(--sp-5); border-left: 3px solid var(--c-gold); }
+.r-quote p { font-family: var(--font-display); font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.6rem); line-height: 1.35; max-width: 36ch; }
+.r-list-title { margin-bottom: var(--sp-4); font-family: var(--font-body); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.r-rows { margin: 0; border-bottom: 1px solid var(--c-line-dark); }
+.r-rows > div { display: grid; gap: var(--sp-1); padding: var(--sp-4) 0; border-top: 1px solid var(--c-line-dark); }
+.r-rows dt { font-weight: 600; }
+.r-rows dd { font-size: var(--fs-small); color: var(--c-on-dark-muted); }
+
+/* ---- E. Ethics and governance ------------------------------------------- */
+.r-gov { display: grid; gap: var(--sp-5); }
+.r-gov li { padding-top: var(--sp-4); border-top: 1px solid var(--c-primary); }
+.r-gov h3 { font-size: 1.35rem; color: var(--c-primary); }
+.r-gov p { margin-top: var(--sp-2); font-size: var(--fs-small); color: var(--c-text-muted); max-width: 34ch; }
+
+/* ---- F. Ecosystem ------------------------------------------------------- */
+.r-eco { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; background: var(--c-line); border: 1px solid var(--c-line); }
+.r-eco li { display: flex; flex-direction: column; align-items: flex-start; padding: var(--sp-5); background: var(--c-white); }
+.r-eco h3 { margin-top: var(--sp-4); }
+.r-eco p { margin: var(--sp-2) 0 var(--sp-4); font-size: var(--fs-small); color: var(--c-text-muted); }
+.r-eco .link-go { margin-top: auto; font-size: var(--fs-small); color: var(--c-primary); }
+.r-eco .directory-tag { min-height: 1.6rem; display: inline-flex; align-items: center; }
+.r-eco-self { background: var(--c-primary) !important; color: var(--c-on-dark); }
+.r-eco-self .status { color: var(--c-gold); }
+.r-eco-self p { color: var(--c-on-dark-muted); margin-bottom: 0; }
+.r-eco-figure { margin-top: var(--sp-7); aspect-ratio: 3 / 2; }
+
+/* ---- G. Collaboration --------------------------------------------------- */
+.r-two { display: grid; gap: var(--sp-7); }
+.r-two .lead { max-width: 40ch; }
+.r-plain { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--c-primary); }
+.r-plain li { padding: var(--sp-4) 0; border-bottom: 1px solid var(--c-line); font-family: var(--font-display); font-size: 1.35rem; line-height: 1.2; color: var(--c-primary); }
+
+/* ---- H. Publications ---------------------------------------------------- */
+.r-pubs { display: grid; gap: var(--sp-6); margin: 0; }
+.r-pubs > div { padding-top: var(--sp-4); border-top: 1px solid var(--c-line-dark); }
+.r-pubs dt { font-family: var(--font-display); font-size: clamp(1.4rem, 1.25rem + 0.7vw, 1.8rem); line-height: 1.15; }
+.r-pubs dd { margin-top: var(--sp-2); font-size: var(--fs-small); color: var(--c-on-dark-muted); max-width: 38ch; }
+
+/* ---- I. Infrastructure -------------------------------------------------- */
+.r-infra { display: grid; gap: var(--sp-7); }
+.r-infra-list li { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2) var(--sp-4); padding: var(--sp-5) 0; border-top: 1px solid var(--c-line); }
+.r-infra-list li:last-child { border-bottom: 1px solid var(--c-line); }
+.r-infra-list .icon { color: var(--c-navy); margin-top: 0.1rem; }
+.r-infra-list h3 { font-family: var(--font-body); font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; color: var(--c-primary); }
+.r-infra-list p { margin-top: var(--sp-1); font-size: var(--fs-small); color: var(--c-text-muted); }
+.r-infra-list .status { grid-column: 2; justify-self: start; }
+
+/* ---- J. Opportunities --------------------------------------------------- */
+.r-opps { display: grid; gap: var(--sp-5); }
+
+/* ---- K. FAQ ------------------------------------------------------------- */
+.r-faq { display: grid; gap: var(--sp-6); }
+
+/* ---- L. Closing --------------------------------------------------------- */
+.r-close-title { font-size: clamp(2rem, 1.4rem + 2.8vw, 3.75rem); line-height: 1.05; max-width: 17ch; }
+.r-close .lead { margin-top: var(--sp-5); color: var(--c-on-dark-muted); max-width: 54ch; }
+.r-close .btn-row { margin-top: var(--sp-6); }
+
+/* ---- Breakpoints -------------------------------------------------------- */
+@media (min-width: 40rem) {
+  .r-ledger > div { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--sp-6); align-items: baseline; }
+  .r-index ol { grid-template-columns: 1fr 1fr; column-gap: var(--sp-6); }
+  .r-prio-body ul { grid-template-columns: 1fr 1fr; column-gap: var(--sp-6); }
+  .r-rows > div { grid-template-columns: 13rem 1fr; gap: var(--sp-5); }
+  .r-gov { grid-template-columns: 1fr 1fr; gap: var(--sp-6); }
+  .r-eco { grid-template-columns: 1fr 1fr; }
+  .r-eco-figure { aspect-ratio: 1124 / 430; }
+  .r-pubs { grid-template-columns: 1fr 1fr; gap: var(--sp-7) var(--sp-6); }
+  .r-infra-list li { grid-template-columns: auto 1fr auto; align-items: start; }
+  .r-infra-list .status { grid-column: auto; margin-top: 0.15rem; }
+}
+
+@media (min-width: 62rem) {
+  .r-hero-grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--sp-8); align-items: end; }
+  .r-hero-figure { justify-self: end; width: 100%; }
+  .r-index { display: grid; grid-template-columns: 11rem 1fr; gap: var(--sp-6); align-items: baseline; }
+  .r-index p { margin: 0; }
+  .r-index ol { grid-template-columns: repeat(5, 1fr); column-gap: var(--sp-5); }
+  .r-index a { border-top: 0; padding: 0; font-size: 1.05rem; }
+  .r-vision { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sp-8); }
+  .r-prio { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-8); padding: var(--sp-7) 0; }
+  .r-clinical { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-9); align-items: start; }
+  .r-gov { grid-template-columns: repeat(4, 1fr); gap: var(--sp-7) var(--sp-6); }
+  .r-eco { grid-template-columns: repeat(4, 1fr); }
+  .r-eco li { padding: var(--sp-6); }
+  .r-two { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--sp-9); align-items: start; }
+  .r-pubs { grid-template-columns: repeat(3, 1fr); }
+  .r-infra { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--sp-9); align-items: start; }
+  .r-infra-head { position: sticky; top: calc(var(--header-h) + var(--sp-6)); }
+  .r-opps { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sp-8); align-items: baseline; }
+  .r-faq { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sp-8); }
+}
+
+
+/* ==========================================================================
+   Secondary pages (Stage 7D): about, vision-priorities, infrastructure,
+   ethics-governance, clinical-research-trials, publications-collaborations.
+   They reuse the homepage patterns above and add the pieces below.
+   ========================================================================== */
+.r-sub-hero h1 { max-width: 18ch; font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.4rem); line-height: 1.04; }
+.r-sub-hero .lead { max-width: 56ch; }
+.r-sub-note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-6); padding-top: var(--sp-4); border-top: 1px solid var(--c-line-dark); font-size: var(--fs-small); color: var(--c-on-dark-muted); max-width: none; }
+.r-after { margin-top: var(--sp-6); max-width: 60ch; }
+.r-on-dark { color: var(--c-on-dark-muted); }
+.surface-navy .r-two h2 { margin-top: var(--sp-4); }
+.r-ledger-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin: var(--sp-8) 0 0; }
+.r-ledger-sub { margin-top: var(--sp-4); }
+.r-sub-figure { margin-top: 0; }
+.r-plain a { color: inherit; text-decoration: underline; text-decoration-color: var(--c-gold-ink); text-underline-offset: 0.2em; }
+.r-notice { padding: var(--sp-6); background: var(--c-white); border-left: 3px solid var(--c-gold); }
+
+/* "More about RAIZEN Research": links to the other secondary pages */
+.r-more-list { margin: var(--sp-6) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--c-primary); }
+.r-more-row { display: grid; gap: var(--sp-1); padding: var(--sp-4) 0; border-bottom: 1px solid var(--c-line); color: inherit; text-decoration: none; transition: background-color var(--dur) var(--ease); }
+.r-more-name { font-family: var(--font-display); font-size: 1.4rem; line-height: 1.2; color: var(--c-primary); }
+.r-more-desc { font-size: var(--fs-small); color: var(--c-text-muted); }
+.r-more-row:hover, .r-more-row:focus-visible { background: var(--c-white); }
+.r-more-row:hover .r-more-name { text-decoration: underline; text-decoration-color: var(--c-gold); text-underline-offset: 0.2em; }
+@media (min-width: 40rem) {
+  .r-more-row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-6); align-items: baseline; padding-inline: var(--sp-4); margin-inline: calc(-1 * var(--sp-4)); }
+}

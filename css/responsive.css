@@ -1,0 +1,140 @@
+/* ==========================================================================
+   RAIZEN websites — responsive.css
+   Breakpoints for the SHARED components (header, navigation, footer,
+   section heads). Page-specific breakpoints live beside the page styles.
+
+   Breakpoints (mobile-first, min-width):
+     40rem  (640px)  large phones / small tablets
+     62rem  (992px)  desktop navigation switches on
+     80rem  (1280px) wide desktop
+   ========================================================================== */
+
+/* Reserve space for the JS-rendered header so the page does not jump */
+#site-header { min-height: calc(var(--header-h) + 2.5rem); background: var(--site-surface); }
+
+@media (min-width: 40rem) {
+  .form-grid-2 { grid-template-columns: 1fr 1fr; }
+  .footer-main { grid-template-columns: 1fr 1fr; }
+  .footer-legal { grid-template-columns: 1fr auto; align-items: start; }
+}
+
+@media (min-width: 62rem) {
+  .network-links { display: flex; }
+
+  .section-head:not(.section-head-stack) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: var(--sp-8);
+  }
+
+  /* Desktop navigation */
+  .nav-toggle { display: none; }
+  .primary-nav {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-6);
+    overflow: visible;
+    padding: 0;
+    background: none;
+  }
+  .nav-list { display: flex; align-items: center; gap: var(--sp-5); }
+  .nav-link, .nav-dropdown-toggle { white-space: nowrap; }
+  .primary-nav { gap: var(--sp-5); }
+  .nav-list > li { position: relative; border: 0; }
+  .nav-link, .nav-dropdown-toggle {
+    width: auto;
+    min-height: var(--header-h);
+    gap: 0.45rem;
+    font-family: var(--font-body);
+    font-size: 0.975rem;
+    font-weight: 500;
+    box-shadow: inset 0 -2px 0 transparent;
+    transition: box-shadow var(--dur) var(--ease), color var(--dur) var(--ease);
+  }
+  .nav-link:hover, .nav-dropdown-toggle:hover,
+  .nav-link[aria-current="page"],
+  .nav-dropdown-toggle[aria-expanded="true"] {
+    color: var(--c-white);
+    box-shadow: inset 0 -2px 0 var(--c-gold);
+  }
+  .nav-dropdown-menu {
+    position: absolute;
+    top: 100%; left: -1.25rem;
+    width: 22rem;
+    padding: var(--sp-3);
+    background: var(--c-white);
+    border-top: 2px solid var(--c-gold);
+    box-shadow: 0 18px 40px -18px rgba(21, 29, 37, 0.45);
+  }
+  .nav-dropdown-menu a {
+    padding: 0.75rem 1rem;
+    color: var(--c-text);
+    border-radius: var(--radius-s);
+    transition: background-color var(--dur) var(--ease);
+  }
+  .nav-dropdown-menu a:hover { background: var(--c-offwhite); }
+  .nav-dropdown-menu a span { color: var(--c-text-muted); }
+  .nav-dropdown-menu a[aria-current="true"] strong { color: var(--c-gold-ink); }
+  .nav-dropdown-menu a:focus-visible { outline-color: var(--c-navy); }
+  .nav-cta { margin: 0; }
+  .nav-cta .btn { width: auto; }
+
+  .footer-main { grid-template-columns: 4fr 3fr 3fr 2fr; gap: var(--sp-8); }
+
+  .directory-row {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) 11rem auto;
+    align-items: center;
+    gap: var(--sp-6);
+    padding: var(--sp-6) var(--sp-5);
+  }
+  .directory { margin-inline: calc(-1 * var(--sp-5)); }
+  .directory-name, .directory-desc, .directory-meta, .directory-go { grid-column: auto; grid-row: auto; }
+}
+
+@media (max-width: 39.99rem) {
+  .brand-sub { display: none; }
+  /* Website name drops under RAIZEN so the lockup never pushes the menu button off screen */
+  .brand { min-width: 0; }
+  .brand-name span { display: block; margin-top: 0.2rem; font-family: var(--font-body); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.16em; }
+  .notice-bar .container { min-height: 0; }
+}
+
+/* Wide desktop: a little more air, larger base type on very large screens */
+/* Long navigations: lower-priority links join the desktop row as the screen
+   widens (they are always in the mobile menu and the footer). */
+@media (min-width: 62rem) {
+  .nav-dropdown-mobile, .nav-tier-mobile { display: none; }
+  .site-header-dense .nav-list { gap: var(--sp-5); }
+  .site-header-dense .primary-nav { gap: var(--sp-5); }
+}
+@media (min-width: 62rem) {
+  /* The descriptor line gives way to the longer navigation; the full name appears in the page hero and footer */
+  .site-header-dense .brand-sub { display: none; }
+}
+@media (min-width: 62rem) and (max-width: 79.99rem) {
+  .nav-tier-2, .nav-tier-3 { display: none; }
+}
+@media (min-width: 80rem) and (max-width: 111.99rem) {
+  .nav-tier-3 { display: none; }
+}
+
+/* Laptop widths: the lockup's descriptor line gives way to the navigation */
+@media (min-width: 62rem) and (max-width: 74.99rem) {
+  .site-header .brand-sub { display: none; }
+}
+@media (min-width: 80rem) {
+  .nav-list { gap: var(--sp-7); }
+  .primary-nav { gap: var(--sp-6); }
+}
+@media (min-width: 112rem) {
+  :root { --container: 84rem; --fs-body: 1.125rem; }
+}
+
+/* Narrow phones (360px and below) */
+@media (max-width: 23.5rem) {
+  .brand-name { font-size: 1.3rem; letter-spacing: 0.1em; }
+  .brand-mark { height: 2.9rem; }
+  .nav-toggle { padding: 0 0.7rem; }
+  .btn { padding-inline: 1.1rem; }
+}

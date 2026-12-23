@@ -1,0 +1,304 @@
+/* ==========================================================================
+   RAIZEN websites — hospital.css
+   Styles specific to the RAIZEN Hospital website. Classes are prefixed h-.
+   Shared pieces (header, breadcrumbs, status tags, icons, legend, FAQ,
+   footer) come from components.css.
+   ========================================================================== */
+body[data-site="hospital"] {
+  --site-accent: var(--c-gold);
+  --site-surface: var(--c-primary);
+}
+
+/* ---- 2. Hero ------------------------------------------------------------ */
+.h-hero { position: relative; display: flex; flex-direction: column-reverse; overflow: hidden; }
+.h-hero-figure { aspect-ratio: 3 / 2; overflow: hidden; }
+.h-hero-inner { position: relative; padding-block: var(--sp-5) clamp(3rem, 2rem + 5vw, 5rem); }
+.h-hero-text { margin-top: clamp(2rem, 1rem + 4vw, 4.5rem); }
+.h-hero-name {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+  color: var(--c-on-dark-muted);
+  font-weight: 500;
+  max-width: none;
+}
+.h-hero h1 { font-size: clamp(2.6rem, 1.4rem + 4.6vw, 5.25rem); line-height: 1; max-width: 12ch; }
+.h-hero h1 span { display: block; color: var(--c-sage); }
+.h-hero .lead { margin-top: var(--sp-5); max-width: 44ch; color: var(--c-on-dark-muted); }
+.h-hero .btn-row { margin-top: var(--sp-6); }
+
+/* One entrance on load: the text rises, the image settles. Off for reduced motion. */
+@keyframes h-rise { from { opacity: 0; transform: translateY(1.25rem); } }
+@keyframes h-settle { from { transform: scale(1.05); } }
+.js .h-hero-text { animation: h-rise 800ms var(--ease) both; }
+.js .h-hero-figure img { animation: h-settle 1800ms var(--ease) both; }
+
+/* ---- 3. Overview -------------------------------------------------------- */
+.h-overview { display: grid; gap: var(--sp-7); }
+.h-specs { padding: var(--sp-5) 0 0; border-top: 2px solid var(--c-primary); }
+.h-specs h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); font-family: var(--font-body); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.h-specs dl { margin: var(--sp-4) 0; }
+.h-specs dl > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--sp-4); align-items: baseline; padding: var(--sp-4) 0; border-bottom: 1px solid var(--c-line); }
+.h-specs dt { font-size: var(--fs-small); color: var(--c-text-muted); }
+.h-specs dd { font-family: var(--font-display); font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); line-height: 1.2; color: var(--c-primary); }
+.h-legend { margin-top: var(--sp-8); }
+
+/* ---- 4. Centres of excellence -------------------------------------------
+   A ruled grid: 1px gaps over a line-coloured background draw the hairlines. */
+.h-centres { display: grid; gap: 1px; background: var(--c-line); border: 1px solid var(--c-line); }
+.h-centre { display: flex; flex-direction: column; align-items: flex-start; padding: var(--sp-6) var(--sp-5); background: var(--c-white); }
+.h-centre .icon { color: var(--c-navy); }
+.h-centre h3 { margin-top: var(--sp-4); }
+.h-centre p { margin: var(--sp-3) 0 var(--sp-5); color: var(--c-text-muted); font-size: var(--fs-small); }
+.h-centre .link-go { margin-top: auto; font-size: var(--fs-small); color: var(--c-primary); }
+.h-centre-lead { background: var(--c-navy); color: var(--c-on-dark); }
+.h-centre-lead .icon { color: var(--c-gold); }
+.h-centre-lead h3 { font-size: clamp(1.7rem, 1.4rem + 1.2vw, 2.4rem); }
+.h-centre-lead p { color: var(--c-on-dark-muted); font-size: var(--fs-body); }
+.h-centre-lead .link-go { color: var(--c-on-dark); }
+.h-centre-lead :focus-visible { outline-color: var(--c-gold); }
+
+/* ---- 5. Cancer care ----------------------------------------------------- */
+.h-cancer-head { max-width: 54rem; }
+.h-cancer-title { margin-top: var(--sp-5); font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem); line-height: 1.06; }
+.h-cancer-head .lead { margin-top: var(--sp-5); color: var(--c-on-dark-muted); max-width: 56ch; }
+.h-model { margin-top: clamp(2.5rem, 1.5rem + 4vw, 5rem); }
+.h-model-row { display: grid; }
+.h-model-row li { padding: var(--sp-5) 0; border-top: 1px solid var(--c-line-dark); }
+.h-model h3 { font-size: 1.35rem; }
+.h-model p { margin-top: var(--sp-2); font-size: var(--fs-small); color: var(--c-on-dark-muted); }
+.h-model-join { display: none; }
+.h-model-band { padding: var(--sp-5); }
+.h-model-team { background: var(--c-offwhite); color: var(--c-primary); border-top: 3px solid var(--c-gold); }
+.h-model-team p { color: var(--c-text); max-width: 60ch; }
+.h-model-support { border: 1px solid var(--c-line-dark); border-top: 0; }
+.h-cancer-note { margin-top: var(--sp-6); font-size: var(--fs-small); color: var(--c-on-dark-muted); max-width: 70ch; }
+
+/* ---- 6. Specialities directory ------------------------------------------ */
+.h-specs-grid { display: grid; border-top: 1px solid var(--c-primary); }
+.h-spec { display: flex; align-items: flex-start; gap: var(--sp-4); padding: var(--sp-5) 0; border-bottom: 1px solid var(--c-line); }
+.h-spec .icon { color: var(--c-navy); margin-top: 0.1rem; }
+.h-spec h3 { font-family: var(--font-body); font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; color: var(--c-primary); }
+.h-spec p { margin-top: var(--sp-1); font-size: var(--fs-small); color: var(--c-text-muted); }
+.h-after { margin-top: var(--sp-5); max-width: none; }
+
+/* ---- 7. Infrastructure -------------------------------------------------- */
+.h-infra { display: grid; gap: var(--sp-7); }
+.h-infra-list li { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2) var(--sp-4); padding: var(--sp-5) 0; border-top: 1px solid var(--c-line); }
+.h-infra-list li:last-child { border-bottom: 1px solid var(--c-line); }
+.h-infra-list .icon { color: var(--c-navy); margin-top: 0.1rem; }
+.h-infra-list h3 { font-family: var(--font-body); font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; color: var(--c-primary); }
+.h-infra-list p { margin-top: var(--sp-1); font-size: var(--fs-small); color: var(--c-text-muted); }
+.h-infra-list .status { grid-column: 2; justify-self: start; }
+
+/* ---- 8. Care principles ------------------------------------------------- */
+.h-principles { display: grid; gap: var(--sp-6); margin: 0; }
+.h-principles > div { padding-top: var(--sp-4); border-top: 1px solid var(--c-primary); }
+.h-principles dt { font-family: var(--font-display); font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem); line-height: 1.15; color: var(--c-primary); }
+.h-principles dd { margin-top: var(--sp-2); color: var(--c-text-muted); max-width: 34ch; }
+
+/* ---- 9. Project --------------------------------------------------------- */
+.h-project-figure { aspect-ratio: 3 / 2; }
+.h-project { display: grid; gap: var(--sp-5); margin-top: var(--sp-7); }
+.h-project li { display: flex; flex-direction: column; align-items: flex-start; padding-top: var(--sp-4); border-top: 1px solid var(--c-line-dark); }
+.h-project h3 { font-size: 1.3rem; }
+.h-project p { margin: var(--sp-2) 0 var(--sp-4); font-size: var(--fs-small); color: var(--c-on-dark-muted); }
+.h-project > li > .status, .h-project .status-pair { margin-top: auto; }
+.h-project .text-link { color: var(--c-on-dark); }
+.h-project-more { margin-top: var(--sp-7); }
+
+/* ---- 10. Patient information -------------------------------------------- */
+.h-info { display: grid; gap: var(--sp-6); }
+.h-info li { scroll-margin-top: calc(var(--header-h) + 1rem); }
+.h-info .icon { color: var(--c-navy); }
+.h-info h3 { margin-top: var(--sp-3); font-size: 1.3rem; }
+.h-info p { margin-top: var(--sp-2); font-size: var(--fs-small); color: var(--c-text-muted); }
+.h-faq { margin-top: var(--sp-8); }
+.h-faq > h3 { margin-bottom: var(--sp-5); }
+
+/* ---- 11. Location ------------------------------------------------------- */
+.h-location { display: grid; gap: var(--sp-7); }
+.h-address { font-family: var(--font-display); font-style: normal; font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.15rem); line-height: 1.25; color: var(--c-primary); }
+.h-dist-title { font-family: var(--font-body); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.h-distances { margin: var(--sp-4) 0; border-top: 1px solid var(--c-primary); }
+.h-distances > div { display: flex; justify-content: space-between; gap: var(--sp-5); padding: var(--sp-4) 0; border-bottom: 1px solid var(--c-line); }
+.h-distances dd { color: var(--c-text-muted); white-space: nowrap; }
+
+/* ---- Breakpoints -------------------------------------------------------- */
+@media (min-width: 40rem) {
+  .h-centres { grid-template-columns: 1fr 1fr; }
+  .h-centre-lead, .h-centre:last-child { grid-column: 1 / -1; }
+  .h-model-row { grid-template-columns: 1fr 1fr; column-gap: var(--sp-6); }
+  .h-specs-grid { grid-template-columns: 1fr 1fr; column-gap: var(--sp-6); }
+  .h-principles { grid-template-columns: 1fr 1fr; gap: var(--sp-7) var(--sp-6); }
+  .h-project-figure { aspect-ratio: 1124 / 430; }
+  .h-project { grid-template-columns: 1fr 1fr; gap: var(--sp-6); }
+  .h-info { grid-template-columns: 1fr 1fr; }
+  .h-infra-list li { grid-template-columns: auto 1fr auto; align-items: start; }
+  .h-infra-list .status { grid-column: auto; margin-top: 0.15rem; }
+}
+
+@media (min-width: 62rem) {
+  /* Hero: image fills the right-hand side behind a slate scrim */
+  .h-hero { display: block; min-height: min(46rem, calc(100vh - 7.5rem)); }
+  .h-hero-figure { position: absolute; inset: 0 0 0 34%; aspect-ratio: auto; }
+  .h-hero-figure img { object-position: 70% 50%; }
+  .h-hero-figure::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--c-primary) 0%, rgba(21, 29, 37, 0.9) 16%, rgba(21, 29, 37, 0.55) 36%, rgba(21, 29, 37, 0) 66%);
+  }
+  .h-hero-figure figcaption { left: auto; right: 0; z-index: 1; }
+  .h-hero-inner { padding-bottom: clamp(4rem, 2rem + 6vw, 7rem); }
+
+  .h-overview { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--sp-9); align-items: start; }
+
+  .h-centres { grid-template-columns: repeat(3, 1fr); }
+  .h-centre { padding: var(--sp-7) var(--sp-6); }
+  .h-centre-lead { grid-column: span 2; }
+  .h-centre:last-child { grid-column: auto; }
+
+  .h-model-row { grid-template-columns: repeat(4, 1fr); column-gap: 0; border: 1px solid var(--c-line-dark); border-bottom: 0; }
+  .h-model-row li { padding: var(--sp-6) var(--sp-5); border-top: 0; border-left: 1px solid var(--c-line-dark); }
+  .h-model-row li:first-child { border-left: 0; }
+  /* Four ticks joining the disciplines to the shared team band */
+  .h-model-join {
+    display: block;
+    height: 1.5rem;
+    border-inline: 1px solid var(--c-line-dark);
+    background: repeating-linear-gradient(90deg, transparent 0, transparent calc(12.5% - 1px), var(--c-gold) calc(12.5% - 1px), var(--c-gold) calc(12.5% + 1px), transparent calc(12.5% + 1px), transparent 25%);
+  }
+  .h-model-band { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sp-6); align-items: baseline; padding: var(--sp-6); }
+  .h-model-band p { margin-top: 0; font-size: var(--fs-body); }
+
+  .h-specs-grid { grid-template-columns: repeat(3, 1fr); column-gap: var(--sp-7); }
+  .h-infra { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--sp-9); align-items: start; }
+  .h-infra-head { position: sticky; top: calc(var(--header-h) + var(--sp-6)); }
+  .h-principles { grid-template-columns: repeat(4, 1fr); }
+  .h-principles > div:nth-child(-n+3) { grid-column: span 1; }
+  .h-project { grid-template-columns: repeat(4, 1fr); }
+  .h-info { grid-template-columns: repeat(4, 1fr); gap: var(--sp-7); }
+  .h-faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sp-8); }
+  .h-location { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--sp-9); align-items: start; }
+}
+
+@media (min-width: 80rem) {
+  .h-specs-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+
+/* ==========================================================================
+   Secondary pages (Stage 7B): about, centres-of-excellence, specialities,
+   oncology, infrastructure, patient-information, location-contact.
+   They reuse the homepage patterns above and add the pieces below.
+   ========================================================================== */
+.h-sub-hero h1 { max-width: 18ch; font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.4rem); line-height: 1.04; }
+.h-sub-hero .lead { max-width: 56ch; }
+.h-sub-note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-6); padding-top: var(--sp-4); border-top: 1px solid var(--c-line-dark); font-size: var(--fs-small); color: var(--c-on-dark-muted); max-width: none; }
+
+.h-intro { display: grid; gap: var(--sp-6); }
+.h-statement { font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.15rem); line-height: 1.25; color: var(--c-primary); max-width: 30ch; }
+.h-two { display: grid; gap: var(--sp-7); }
+.h-two .lead { max-width: 40ch; }
+.surface-navy .h-two .lead { color: var(--c-on-dark-muted); }
+.surface-navy .h-two h2 { margin-top: var(--sp-4); }
+.h-legend { border-top-color: rgba(21, 29, 37, 0.25); }
+
+/* About: image beside the proposed specifications */
+.h-about-split { display: grid; }
+.h-about-figure { aspect-ratio: 3 / 2; overflow: hidden; }
+.h-about-text { padding: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--gutter, 1.25rem); }
+.h-about-text h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); }
+.h-spec-list { margin: var(--sp-6) 0 var(--sp-5); border-top: 1px solid var(--c-line-dark); }
+.h-spec-list > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--sp-4); align-items: baseline; padding: var(--sp-4) 0; border-bottom: 1px solid var(--c-line-dark); }
+.h-spec-list dt { font-size: var(--fs-small); color: var(--c-on-dark-muted); }
+.h-spec-list dd { font-family: var(--font-display); font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); line-height: 1.2; }
+.h-about-text .fine { color: var(--c-on-dark-muted); }
+
+.h-cols3 { display: grid; gap: var(--sp-6); margin: 0; padding: 0; list-style: none; }
+.h-cols3 li { display: flex; flex-direction: column; align-items: flex-start; padding-top: var(--sp-5); border-top: 1px solid var(--c-primary); }
+.h-cols3 p { margin: var(--sp-3) 0 var(--sp-5); font-size: var(--fs-small); color: var(--c-text-muted); }
+.h-cols3 .link-go { margin-top: auto; font-size: var(--fs-small); color: var(--c-primary); }
+
+/* Centres: an index of anchors, then one ruled row per centre */
+.h-jump-title { font-family: var(--font-body); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.h-jump-list { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin: var(--sp-4) 0; padding: var(--sp-4) 0; list-style: none; border-block: 1px solid var(--c-line); }
+.h-jump-list a { display: inline-block; padding-block: 0.4rem; font-family: var(--font-display); font-size: 1.2rem; color: var(--c-primary); text-decoration: underline; text-decoration-color: var(--c-gold); text-underline-offset: 0.25em; }
+.h-crows { margin: 0; padding: 0; list-style: none; }
+.h-crow { display: grid; gap: var(--sp-5); padding: var(--sp-7) 0; border-top: 1px solid var(--c-primary); scroll-margin-top: calc(var(--header-h) + 1rem); }
+.h-crow:first-child { padding-top: 0; border-top: 0; }
+.h-crow:last-child { padding-bottom: 0; }
+.h-crow-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-3); }
+.h-crow-head .icon { color: var(--c-navy); }
+.h-crow-head h2 { font-size: clamp(1.7rem, 1.4rem + 1.2vw, 2.4rem); }
+.h-crow-body h3 { margin-top: var(--sp-5); font-family: var(--font-body); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.h-crow-body .link-go { font-size: var(--fs-small); color: var(--c-primary); }
+.h-ticks { margin: var(--sp-3) 0 var(--sp-5); padding: 0; list-style: none; border-top: 1px solid var(--c-line); }
+.h-ticks li { padding: var(--sp-3) 0; border-bottom: 1px solid var(--c-line); color: var(--c-text-muted); }
+
+/* Specialities: grouped rows */
+.h-groups { display: grid; gap: var(--sp-8); }
+.h-group { scroll-margin-top: calc(var(--header-h) + 1rem); }
+.h-group > h2 { font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem); }
+.h-srows { margin: var(--sp-4) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--c-primary); }
+.h-srows li { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2) var(--sp-4); padding: var(--sp-5) 0; border-bottom: 1px solid var(--c-line); }
+.h-srows .icon { color: var(--c-navy); margin-top: 0.1rem; }
+.h-srows h3 { font-family: var(--font-body); font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; color: var(--c-primary); }
+.h-srows p { margin-top: var(--sp-1); font-size: var(--fs-small); color: var(--c-text-muted); max-width: 62ch; }
+.h-srows .h-srow-short { color: var(--c-text); }
+.h-srows .status { grid-column: 2; justify-self: start; }
+
+/* Oncology pathway and phases: real sequences, so they are numbered */
+.h-pathway, .h-phases { display: grid; gap: var(--sp-6); margin: 0; padding: 0; list-style: none; }
+.h-pathway li, .h-phases li { display: flex; flex-direction: column; align-items: flex-start; padding-top: var(--sp-4); border-top: 1px solid var(--c-primary); }
+.h-step { font-size: var(--fs-small); font-weight: 600; color: var(--c-gold-ink); }
+.h-pathway h3, .h-phases h3 { margin-top: var(--sp-2); font-size: 1.35rem; }
+.h-pathway p, .h-phases p { margin-top: var(--sp-2); font-size: var(--fs-small); color: var(--c-text-muted); }
+.h-phases p { margin-bottom: var(--sp-4); max-width: 52ch; }
+.h-phases .status { margin-top: auto; }
+
+/* Patient information */
+.h-notice { padding: var(--sp-6); background: var(--c-white); border-left: 3px solid var(--c-gold); }
+.h-plain { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--c-primary); }
+.h-plain li { padding: var(--sp-4) 0; border-bottom: 1px solid rgba(21, 29, 37, 0.2); font-family: var(--font-display); font-size: 1.35rem; line-height: 1.2; color: var(--c-primary); }
+.h-sub-faq { margin-top: 0; }
+
+/* Contact */
+.h-contact { display: grid; gap: var(--sp-7); }
+.h-contact .lead { color: var(--c-on-dark-muted); max-width: 40ch; }
+.h-contact-list { margin: 0; border-top: 1px solid var(--c-line-dark); }
+.h-contact-list > div { padding: var(--sp-5) 0; border-bottom: 1px solid var(--c-line-dark); }
+.h-contact-list dt { font-weight: 600; }
+.h-contact-list dd { margin-top: var(--sp-2); color: var(--c-on-dark-muted); max-width: 56ch; }
+
+/* "More about the Hospital": links to the other secondary pages */
+.h-more-list { margin: var(--sp-6) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--c-primary); }
+.h-more-row { display: grid; gap: var(--sp-1); padding: var(--sp-4) 0; border-bottom: 1px solid var(--c-line); color: inherit; text-decoration: none; transition: background-color var(--dur) var(--ease); }
+.h-more-name { font-family: var(--font-display); font-size: 1.4rem; line-height: 1.2; color: var(--c-primary); }
+.h-more-desc { font-size: var(--fs-small); color: var(--c-text-muted); }
+.h-more-row:hover, .h-more-row:focus-visible { background: var(--c-white); }
+.h-more-row:hover .h-more-name { text-decoration: underline; text-decoration-color: var(--c-gold); text-underline-offset: 0.2em; }
+
+@media (min-width: 40rem) {
+  .h-cols3 { grid-template-columns: 1fr 1fr; }
+  .h-pathway { grid-template-columns: 1fr 1fr; }
+  .h-phases { grid-template-columns: 1fr 1fr; gap: var(--sp-7); }
+  .h-srows li { grid-template-columns: auto 1fr auto; align-items: start; }
+  .h-srows .status { grid-column: auto; margin-top: 0.15rem; }
+  .h-more-row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-6); align-items: baseline; padding-inline: var(--sp-4); margin-inline: calc(-1 * var(--sp-4)); }
+}
+@media (min-width: 62rem) {
+  .h-intro { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sp-8); }
+  .h-two { grid-template-columns: 1fr 1fr; gap: var(--sp-9); align-items: start; }
+  .h-about-split { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .h-about-figure { aspect-ratio: auto; min-height: 30rem; }
+  .h-about-text { padding-inline: clamp(2.5rem, 5vw, 6rem); align-self: center; max-width: 44rem; }
+  .h-cols3 { grid-template-columns: repeat(3, 1fr); gap: var(--sp-8); }
+  .h-crow { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sp-8); }
+  .h-crow-body .lead { max-width: 52ch; }
+  .h-ticks { max-width: 40rem; }
+  .h-group { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sp-8); align-items: start; }
+  .h-srows { margin-top: 0; }
+  .h-pathway { grid-template-columns: repeat(3, 1fr); gap: var(--sp-7); }
+  .h-contact { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-9); align-items: start; }
+  .h-sub-faq { margin-top: 0; }
+}

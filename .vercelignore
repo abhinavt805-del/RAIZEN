@@ -1,0 +1,5 @@
+# Not part of the public website. Kept out of every Vercel deployment.
+# docs/ holds internal verification registers that must not be published.
+docs
+tools
+README.md

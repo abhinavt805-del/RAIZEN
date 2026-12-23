@@ -1,0 +1,208 @@
+/* ==========================================================================
+   RAIZEN websites — institute.css
+   Styles specific to the RAIZEN Institute website. Classes are prefixed i-.
+   Shared pieces (header, page hero, breadcrumbs, status tags, icons, legend,
+   FAQ, pending note, footer) come from components.css.
+   Deep Green is used here as the Institute's supporting colour.
+   ========================================================================== */
+body[data-site="institute"] {
+  --site-accent: var(--c-gold);
+  --site-surface: var(--c-primary);
+}
+
+/* ---- A. Hero ------------------------------------------------------------ */
+.i-hero-grid { display: grid; gap: var(--sp-7); }
+.i-hero-name {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+  color: var(--c-on-dark-muted);
+  font-weight: 500;
+}
+.i-hero h1 { max-width: 15ch; font-size: clamp(2.3rem, 1.4rem + 3.3vw, 4.1rem); line-height: 1.05; }
+.i-hero-note {
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-line-dark);
+  font-size: var(--fs-small);
+  color: var(--c-on-dark-muted);
+  max-width: 52ch;
+}
+.i-hero-figure { aspect-ratio: 4 / 3; }
+
+/* ---- B. About ----------------------------------------------------------- */
+.i-about { display: grid; gap: var(--sp-6); }
+.i-statement {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.15rem);
+  line-height: 1.25;
+  color: var(--c-primary);
+  max-width: 32ch;
+}
+.i-legend { margin-top: var(--sp-8); }
+
+/* ---- C. Programmes ------------------------------------------------------ */
+.i-progs + .i-progs { margin-top: var(--sp-7); }
+.i-progs > h3 { padding-bottom: var(--sp-4); border-bottom: 1px solid var(--c-primary); }
+.i-prog-list li { display: grid; gap: var(--sp-3); padding: var(--sp-5) 0; border-bottom: 1px solid var(--c-line); }
+.i-prog-list h4 { font-family: var(--font-display); font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem); font-weight: 400; line-height: 1.2; color: var(--c-primary); }
+.i-prog-list p { margin-top: var(--sp-1); color: var(--c-text-muted); }
+.i-prog-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+.i-subject { font-size: var(--fs-fine); color: var(--c-text-muted); }
+.i-prog-note { margin-top: var(--sp-7); background: var(--c-offwhite); }
+.i-prog-note p { max-width: 80ch; }
+
+/* ---- D. Learning philosophy --------------------------------------------- */
+.i-learn { display: grid; gap: var(--sp-6); margin: 0; }
+.i-learn > div { padding-top: var(--sp-4); border-top: 1px solid var(--c-line-dark); }
+.i-learn dt { font-family: var(--font-display); font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem); line-height: 1.15; }
+.i-learn dd { margin-top: var(--sp-2); color: var(--c-on-dark-muted); max-width: 36ch; }
+
+/* ---- E. Ecosystem diagram ----------------------------------------------- */
+.i-eco { display: grid; gap: 0; }
+.i-eco-node { display: flex; flex-direction: column; align-items: flex-start; padding: var(--sp-5); border: 1px solid var(--c-line); background: var(--c-white); }
+.i-eco-node h3 { margin-top: var(--sp-4); }
+.i-eco-node p { margin: var(--sp-2) 0 var(--sp-4); font-size: var(--fs-small); color: var(--c-text-muted); }
+.i-eco-node .link-go { margin-top: auto; font-size: var(--fs-small); color: var(--c-primary); }
+.i-eco-centre { background: var(--c-deep-green); border-color: var(--c-deep-green); color: var(--c-on-dark); }
+.i-eco-centre .status { color: var(--c-gold); }
+.i-eco-centre h3 { font-size: clamp(1.6rem, 1.4rem + 0.9vw, 2.1rem); }
+.i-eco-centre p { color: var(--c-on-dark-muted); margin-bottom: 0; }
+/* Connector: a short gold line with its label */
+.i-eco-link { display: flex; align-items: center; justify-content: center; min-height: 3.5rem; margin: 0; max-width: none; background: linear-gradient(var(--c-gold-ink), var(--c-gold-ink)) center / 2px 100% no-repeat; }
+.i-eco-link span { padding: 0.2rem 0.7rem; background: var(--c-offwhite); font-size: var(--fs-fine); font-weight: 600; color: var(--c-gold-ink); }
+.i-eco-aims { display: grid; gap: var(--sp-5); margin: var(--sp-8) 0 0; }
+.i-eco-aims > div { padding-top: var(--sp-4); border-top: 1px solid var(--c-primary); }
+.i-eco-aims dt { font-family: var(--font-display); font-size: 1.35rem; color: var(--c-primary); }
+.i-eco-aims dd { margin-top: var(--sp-2); font-size: var(--fs-small); color: var(--c-text-muted); max-width: 44ch; }
+
+/* ---- F. Infrastructure -------------------------------------------------- */
+.i-infra { display: grid; gap: var(--sp-7); }
+.i-infra-list li { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2) var(--sp-4); padding: var(--sp-5) 0; border-top: 1px solid var(--c-line); }
+.i-infra-list li:last-child { border-bottom: 1px solid var(--c-line); }
+.i-infra-list .icon { color: var(--c-deep-green); margin-top: 0.1rem; }
+.i-infra-list h3 { font-family: var(--font-body); font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; color: var(--c-primary); }
+.i-infra-list p { margin-top: var(--sp-1); font-size: var(--fs-small); color: var(--c-text-muted); }
+.i-infra-list .status { grid-column: 2; justify-self: start; }
+
+/* ---- G. Faculty and governance ------------------------------------------ */
+.i-faculty { display: grid; gap: var(--sp-7); }
+.i-faculty .lead { color: var(--c-on-dark-muted); max-width: 42ch; }
+.i-faculty-note { padding: var(--sp-4) var(--sp-5); border-left: 3px solid var(--c-gold); background: rgba(255, 255, 255, 0.06); font-weight: 500; }
+.i-gov { margin: 0; border-bottom: 1px solid var(--c-line-dark); }
+.i-gov > div { display: grid; gap: var(--sp-1); padding: var(--sp-4) 0; border-top: 1px solid var(--c-line-dark); }
+.i-gov dt { font-weight: 600; }
+.i-gov dd { font-size: var(--fs-small); color: var(--c-on-dark-muted); }
+
+/* ---- H. Student development --------------------------------------------- */
+.i-dev { display: grid; gap: var(--sp-5); }
+.i-dev li { padding-left: var(--sp-5); border-left: 2px solid var(--c-deep-green); }
+.i-dev h3 { font-size: 1.35rem; color: var(--c-primary); }
+.i-dev p { margin-top: var(--sp-2); font-size: var(--fs-small); color: var(--c-text-muted); max-width: 34ch; }
+
+/* ---- I. Campus ---------------------------------------------------------- */
+.i-campus { display: grid; gap: var(--sp-7); }
+.i-address { font-family: var(--font-display); font-style: normal; font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.15rem); line-height: 1.25; color: var(--c-primary); }
+.i-dist-title { font-family: var(--font-body); font-size: 1rem; font-weight: 600; letter-spacing: 0; }
+.i-distances { margin: var(--sp-4) 0; border-top: 1px solid var(--c-primary); }
+.i-distances > div { display: flex; justify-content: space-between; gap: var(--sp-5); padding: var(--sp-4) 0; border-bottom: 1px solid var(--c-line); }
+.i-distances dd { color: var(--c-text-muted); white-space: nowrap; }
+
+/* ---- J. FAQ ------------------------------------------------------------- */
+.i-faq { display: grid; gap: var(--sp-6); }
+
+/* ---- K. Closing --------------------------------------------------------- */
+.i-close-title { font-size: clamp(2rem, 1.4rem + 2.8vw, 3.75rem); line-height: 1.05; max-width: 18ch; }
+.i-close .lead { margin-top: var(--sp-5); color: var(--c-on-dark-muted); max-width: 54ch; }
+.i-close .btn-row { margin-top: var(--sp-6); }
+
+/* ---- Breakpoints -------------------------------------------------------- */
+@media (min-width: 40rem) {
+  .i-prog-list li { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-6); }
+  .i-prog-status { flex-direction: column; align-items: flex-end; text-align: right; }
+  .i-learn { grid-template-columns: 1fr 1fr; gap: var(--sp-7) var(--sp-6); }
+  .i-eco-aims { grid-template-columns: repeat(3, 1fr); gap: var(--sp-6); }
+  .i-infra-list li { grid-template-columns: auto 1fr auto; align-items: start; }
+  .i-infra-list .status { grid-column: auto; margin-top: 0.15rem; }
+  .i-dev { grid-template-columns: 1fr 1fr; gap: var(--sp-6); }
+  .i-gov > div { grid-template-columns: 11rem 1fr; gap: var(--sp-5); }
+}
+
+@media (min-width: 62rem) {
+  .i-hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--sp-8); align-items: center; }
+  .i-about { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sp-8); }
+  .i-learn { grid-template-columns: repeat(4, 1fr); }
+  .i-learn > div:first-child { grid-column: span 2; }
+  .i-learn > div:first-child dt { font-size: clamp(2rem, 1.6rem + 1.6vw, 3rem); }
+  /* Ecosystem: three nodes in a row, joined by labelled horizontal lines */
+  .i-eco { grid-template-columns: minmax(0, 1fr) 11rem minmax(0, 1.15fr) 11rem minmax(0, 1fr); align-items: stretch; }
+  .i-eco-node { padding: var(--sp-6); }
+  .i-eco-link { min-height: 0; background-size: 100% 2px; }
+  .i-eco-link span { text-align: center; max-width: 9rem; }
+  .i-infra { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--sp-9); align-items: start; }
+  .i-infra-head { position: sticky; top: calc(var(--header-h) + var(--sp-6)); }
+  .i-faculty { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-9); align-items: start; }
+  .i-dev { grid-template-columns: repeat(4, 1fr); gap: var(--sp-7) var(--sp-6); }
+  .i-campus { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--sp-9); align-items: start; }
+  .i-faq { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--sp-8); }
+}
+
+
+/* ==========================================================================
+   Secondary pages (Stage 7C): about, academic-programmes,
+   learning-infrastructure, faculty-governance, student-development,
+   admissions. They reuse the homepage patterns above and add the pieces below.
+   ========================================================================== */
+.i-sub-hero h1 { max-width: 18ch; font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.4rem); line-height: 1.04; }
+.i-sub-hero .lead { max-width: 56ch; }
+.i-sub-note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-6); padding-top: var(--sp-4); border-top: 1px solid var(--c-line-dark); font-size: var(--fs-small); color: var(--c-on-dark-muted); max-width: none; }
+
+.i-two { display: grid; gap: var(--sp-7); }
+.i-two .lead { max-width: 40ch; }
+.surface-navy .i-two .lead { color: var(--c-on-dark-muted); }
+.surface-navy .i-two h2 { margin-top: var(--sp-4); }
+.i-after { margin-top: var(--sp-6); max-width: none; }
+
+/* About: image beside the Institute at a glance */
+.i-split { display: grid; }
+.i-split-figure { aspect-ratio: 4 / 3; overflow: hidden; }
+.i-split-text { padding: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--gutter); }
+.i-split-text h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); }
+.i-glance { margin: var(--sp-6) 0 var(--sp-5); border-top: 1px solid var(--c-line-dark); }
+.i-glance > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--sp-4); align-items: baseline; padding: var(--sp-4) 0; border-bottom: 1px solid var(--c-line-dark); }
+.i-glance dt { font-size: var(--fs-small); color: var(--c-on-dark-muted); }
+.i-glance dd { font-family: var(--font-display); font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); line-height: 1.2; }
+.i-split-text .fine { color: var(--c-on-dark-muted); }
+
+.i-cols3 { display: grid; gap: var(--sp-6); margin: 0; padding: 0; list-style: none; }
+.i-cols3 li { display: flex; flex-direction: column; align-items: flex-start; padding-top: var(--sp-5); border-top: 1px solid var(--c-primary); }
+.i-cols3 .status + h3 { margin-top: var(--sp-4); }
+.i-cols3 p { margin: var(--sp-3) 0 var(--sp-5); font-size: var(--fs-small); color: var(--c-text-muted); }
+.i-cols3 .link-go { margin-top: auto; font-size: var(--fs-small); color: var(--c-primary); }
+
+/* Programmes page: the group names are h2 and the programmes h3 */
+.i-progs-sub > h2 { padding-bottom: var(--sp-4); border-bottom: 1px solid var(--c-primary); font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem); scroll-margin-top: calc(var(--header-h) + 1rem); }
+.i-prog-list h3 { font-family: var(--font-display); font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem); font-weight: 400; line-height: 1.2; color: var(--c-primary); }
+
+.i-plain { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--c-primary); }
+.i-plain li { padding: var(--sp-4) 0; border-bottom: 1px solid rgba(21, 29, 37, 0.2); font-family: var(--font-display); font-size: 1.35rem; line-height: 1.2; color: var(--c-primary); }
+.i-notice { padding: var(--sp-6); background: var(--c-white); border-left: 3px solid var(--c-gold); }
+
+/* "More about the Institute": links to the other secondary pages */
+.i-more-list { margin: var(--sp-6) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--c-primary); }
+.i-more-row { display: grid; gap: var(--sp-1); padding: var(--sp-4) 0; border-bottom: 1px solid var(--c-line); color: inherit; text-decoration: none; transition: background-color var(--dur) var(--ease); }
+.i-more-name { font-family: var(--font-display); font-size: 1.4rem; line-height: 1.2; color: var(--c-primary); }
+.i-more-desc { font-size: var(--fs-small); color: var(--c-text-muted); }
+.i-more-row:hover, .i-more-row:focus-visible { background: var(--c-white); }
+.i-more-row:hover .i-more-name { text-decoration: underline; text-decoration-color: var(--c-gold); text-underline-offset: 0.2em; }
+
+@media (min-width: 40rem) {
+  .i-cols3 { grid-template-columns: 1fr 1fr; }
+  .i-more-row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-6); align-items: baseline; padding-inline: var(--sp-4); margin-inline: calc(-1 * var(--sp-4)); }
+}
+@media (min-width: 62rem) {
+  .i-two { grid-template-columns: 1fr 1fr; gap: var(--sp-9); align-items: start; }
+  .i-split { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .i-split-figure { aspect-ratio: auto; min-height: 30rem; }
+  .i-split-text { padding-inline: clamp(2.5rem, 5vw, 6rem); align-self: center; max-width: 44rem; }
+  .i-cols3 { grid-template-columns: repeat(3, 1fr); gap: var(--sp-8); }
+}
